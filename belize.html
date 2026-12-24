@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Ruleta navideña en inglés (Belice) · Solutions Group, S.A. · v1.0.1 · 2026-12-24
+<!-- Ruleta navideña en inglés (Belice) · Solutions Group, S.A. · v1.0.2 · 2026-12-24
      Para cambiar mensajes, enlace de agenda o textos: buscar "CONFIGURACIÓN" más abajo. -->
 <html lang="en">
 <head>
@@ -184,7 +184,6 @@ const DESEOS = [                            // Lo que sale al girar; se pueden a
 
 const $ = id => document.getElementById(id);
 const GAJOS = 8, PASO = 360 / GAJOS, AJUSTE = 2.01, CLAVIJA = 22.5;   // Ocho gajos lisos, como en Canva
-const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const disco = $('disco'), lengua = $('lengua'), boton = $('girar');
 let angulo = 0, girando = false, ultimo = -1;
 
@@ -226,9 +225,9 @@ function girar() {
   ultimo = i;
   const desde = angulo, margen = PASO * .36;
   const meta = AJUSTE - gajo * PASO + (azar(1001) / 500 - 1) * margen;
-  const vueltas = quieto.matches ? 0 : 6;
+  const vueltas = 6;
   const recorrido = vueltas * 360 + (((meta - desde) % 360) + 360) % 360;
-  const dura = quieto.matches ? 1 : SEGUNDOS * 1000;
+  const dura = SEGUNDOS * 1000;
   let inicio, previo = desde, flexion = 0;
   const cuadro = ahora => {
     inicio ??= ahora;
@@ -246,7 +245,7 @@ function girar() {
     navigator.vibrate?.(40);
     lanzarConfeti();
     premio();
-    setTimeout(() => mostrar(DESEOS[i], gajo % 2 ? '#274307' : '#BB0E0C'), quieto.matches ? 0 : 700);
+    setTimeout(() => mostrar(DESEOS[i], gajo % 2 ? '#274307' : '#BB0E0C'), 700);
   };
   requestAnimationFrame(cuadro);
 }
@@ -361,7 +360,6 @@ function medir() {
   conf.c.width = W * d; conf.c.height = H * d; conf.x.setTransform(d, 0, 0, d, 0, 0);
 }
 function lanzarConfeti() {
-  if (quieto.matches) return;
   const b = $('rueda').getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
   const colores = ['#FF1A1A', '#A20102', '#E3B658', '#3F7A1E', '#FFFFFF'];
   papeles = Array.from({length: 150}, (_, i) => {
